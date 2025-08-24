@@ -199,7 +199,7 @@ defmodule Poolex do
   end
 
   @spec get_idle_worker(pool_id(), timeout()) :: {:ok, worker()} | {:error, :checkout_timeout}
-  defp get_idle_worker(pool_id, checkout_timeout) do
+  def get_idle_worker(pool_id, checkout_timeout) do
     caller_reference = make_ref()
 
     try do
@@ -563,7 +563,7 @@ defmodule Poolex do
 
   # Monitor the `caller`. Release attached worker in case of caller's death.
   @spec monitor_caller(pool_id(), caller :: pid(), worker :: pid()) :: monitor_process :: pid()
-  defp monitor_caller(pool_id, caller, worker) do
+  def monitor_caller(pool_id, caller, worker) do
     spawn(fn ->
       reference = Process.monitor(caller)
 
